@@ -2,6 +2,57 @@
 // (#/blog/<slug>). `body` is an array of paragraphs. Keep it real.
 export const posts = [
   {
+    slug: 'catalyst-arc',
+    date: '2026-12',
+    title: 'Catalyst Arc: our first board',
+    tag: 'Engineering',
+    author: 'Team 5805',
+    photo: {
+      src: 'photos/catalyst/arc-angle.webp',
+      alt: 'A render of Catalyst Arc Mk I: a black board with a green screw terminal, sensor headers, a microSD slot and the 5805 logo on the silkscreen',
+      caption: 'Catalyst Arc Mk I, Rev D, as rendered from its design files',
+    },
+    excerpt:
+      'Catalyst now has hardware. Arc is a small Linux board that sits beside Systemcore or a roboRIO and tells the robot where it is. The first boards are being made, and Catalyst Ion is next.',
+    body: [
+      'For a year Catalyst has been software: the library, the Console, the tools around them. Catalyst Arc is the first piece of Catalyst you can hold. It is a 94 by 58 millimetre, four-layer board that runs Linux on a Rockchip RK3506G2, and it is meant to sit next to the robot controller as a sensor co-processor.',
+      'It runs from the robot’s power, carries its own gyro and accelerometer, reads eight digital sensors in the same pin order as the roboRIO’s DIO ports and one analog sensor, takes a USB camera and an optical-flow floor sensor, and reports to Systemcore or a roboRIO over Ethernet, CAN FD or USB. It is a sensor hub, not a vision computer.',
+      'Arc reached revision D before a single board was made. Each revision answered a question about a board that lives on a robot rather than a bench: what happens on a brownout, on a shorted sensor cable, on 12 volts landing on a sensor pin at a competition, on a power interruption at the wrong moment. Every one of those was worked through on paper and in simulation, and the README lists what is still unproven.',
+      'The first boards were ordered on December 12. When they arrive they go through bench bring-up before one goes near a robot, and we will post what we find, good or bad.',
+      'Arc is open hardware under the CERN-OHL-P licence: the schematic, the board, the scripts that generate them and the fabrication files are all on GitHub. Teams that would rather not build their own can order boards from us; the Catalyst page says how.',
+      'Arc is the first board in a series. Catalyst Ion comes next, and we will say what it does when it is ready to show.',
+    ],
+  },
+  {
+    slug: 'catalyst-2-released',
+    date: '2026-11',
+    title: 'Catalyst 2.0 is released',
+    tag: 'Software',
+    author: 'Team 5805',
+    excerpt:
+      'Catalyst 2.0.0 shipped on November 5 as the final 2.x release for Systemcore, and 2.0.1 followed two weeks later, ready for new teams.',
+    body: [
+      'On November 5 we released Catalyst 2.0.0, the final release of the 2.x line for Systemcore and WPILib 2027. Its release candidate ran Numbers through CAMIS 2026 and the event before it, and what proved itself there came back into the library as Catalyst’s own code: a shot gate that fires only on camera evidence the wheels agree with, one camera leading on the target’s tags while scoring, and a vision-or-mark choice for where an auto starts.',
+      'On November 19, 2.0.1 followed. It is a vetting pass for teams arriving in numbers: a fresh install from the published vendordep, the quick start compiled exactly as written, and a read of every package for the bugs a team would hit in its first week. Each fix has a regression test.',
+      'The library is released; the platform under it, WPILib 2027 and the Systemcore OS, is still prerelease, and desktop tests are not the same as running on a robot. The 2.x vendordep address has not changed, so a robot already on 2.0 finds 2.0.1 where it already looks.',
+      'The roboRIO line, 1.12.0, now lives on its own branch with its own documentation, and as we announced, it gets no updates after this offseason. Next on the 2.x line is Horizon, 2.5.0, in development now.',
+    ],
+  },
+  {
+    slug: 'fabworks-code-frc5805',
+    date: '2026-12',
+    title: 'Order from Fabworks, fund the team',
+    tag: 'Sponsors',
+    author: 'Team 5805',
+    excerpt:
+      'Our Fabworks code works differently from today: use code FRC5805 at checkout, and Fabworks will donate a percentage of all orders using this code to our team.',
+    body: [
+      'Fabworks, our title sponsor, has changed how our code works. FRC5805 no longer takes money off your order. Instead: use code FRC5805 at checkout. Fabworks will donate a percentage of all orders using this code to our team.',
+      'You pay the normal price, and the team is supported by every order that carries the code. Enter it on each order: each one counts on its own.',
+      'If you are an alum, a mentor or a parent whose job involves sheet metal, putting FRC5805 on your company’s Fabworks orders is one of the simplest ways to help a student robotics team. Thank you to Fabworks for standing behind us.',
+    ],
+  },
+  {
     slug: 'beach-blitz-2026-most-improved',
     date: '2026-11',
     title: 'Most Improved at Beach Blitz',

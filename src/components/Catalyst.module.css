@@ -69,8 +69,9 @@
 }
 .release {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 10px 14px;
   margin: 20px 0 0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -697,6 +698,153 @@
 .consoleCta {
   display: flex;
   flex-direction: column;
+}
+
+/* ── the boards ────────────────────────────────────────────────────────── */
+.board .boardCore {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.4vw, 52px);
+  align-items: center;
+  padding: clamp(18px, 2.6vw, 34px);
+}
+.boardArt {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+/* The renders are transparent PNG-derived WebP: the board sits straight on the card, with a soft
+   crimson floor under it so it reads as an object rather than a cut-out. */
+.boardStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 898;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: radial-gradient(60% 50% at 50% 62%, rgba(233, 69, 96, 0.13), transparent 70%);
+}
+.boardShot {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+}
+.boardShot[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.boardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.boardName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.board .pill {
+  color: var(--text-primary);
+  background: var(--brand-royal);
+}
+/* On a phone the role and the revision wrap as whole words, never mid-label. */
+.board .lineTop {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.board .pill,
+.board .version {
+  white-space: nowrap;
+}
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 4px 0 0;
+  border-top: 1px solid var(--border-hairline);
+}
+.specs > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+.specs dt {
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.specs dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-body);
+}
+.board .row {
+  margin-top: 4px;
+}
+.releaseNext {
+  color: var(--text-faint);
+}
+
+/* Ion: announced, not shown. A dashed outline for a board that does not exist yet. */
+.next {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
+  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.6vw, 34px);
+  border-radius: 22px;
+  border: 1px dashed rgba(233, 69, 96, 0.4);
+}
+.nextTag {
+  margin: 0;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cat-signal-ink);
+  box-shadow: inset 0 0 0 1px var(--border-accent);
+}
+.nextName {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+@media (max-width: 900px) {
+  .board .boardCore {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+@media (max-width: 480px) {
+  .specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boardShot {
+    transition: none;
+  }
 }
 
 /* App + tools */

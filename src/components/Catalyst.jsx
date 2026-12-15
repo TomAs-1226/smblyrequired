@@ -4,6 +4,7 @@ import { scrollTo } from '../lib/smoothScroll'
 import { AutonomyDemo, StatesDemo } from './CatalystDemos'
 import {
   catalyst, catalystGlance, catalystSunset, catalystLines, catalystPillars, catalystExample, catalystConsole, catalystApp, catalystTools,
+  catalystBoards,
 } from '../data/catalyst'
 import styles from './Catalyst.module.css'
 
@@ -112,6 +113,95 @@ function ConsoleShowcase() {
   )
 }
 
+/* The boards. Arc is a real board with real renders; Ion is announced and nothing more, so its card
+   says only that. One view switch, like the Console's, between the angled and the top render. */
+function Boards() {
+  const b = catalystBoards
+  const [arc, ion] = b.boards
+  const [view, setView] = useState(0)
+  const mail = `mailto:${b.order.email}?subject=${encodeURIComponent(b.order.subject)}`
+  return (
+    <section className={styles.block} aria-labelledby="cat-boards">
+      <div className={styles.blockHead}>
+        <p className={styles.kicker}><b>New</b> · Catalyst hardware</p>
+        <h2 id="cat-boards" className={styles.h2}>{b.title}</h2>
+        <p className={styles.lede}>{b.lede}</p>
+      </div>
+
+      <article className={`${styles.card} ${styles.board}`} aria-labelledby="cat-arc">
+        <div className={`${styles.cardCore} ${styles.boardCore}`}>
+          <div className={styles.boardArt}>
+            <div className={styles.boardStage}>
+              {arc.shots.map((s, i) => (
+                <img
+                  key={s.src}
+                  src={s.src}
+                  alt={s.alt}
+                  className={styles.boardShot}
+                  data-on={i === view || undefined}
+                  loading="lazy"
+                  width={s.w}
+                  height={s.h}
+                />
+              ))}
+            </div>
+            <div className={styles.switch} role="tablist" aria-label="Catalyst Arc views">
+              {arc.shots.map((s, i) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === view}
+                  className={styles.switchBtn}
+                  onClick={() => setView(i)}
+                >
+                  {i === 0 ? 'Angle' : 'Top'}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.boardInfo}>
+            <div className={styles.lineTop}>
+              <span className={styles.pill}>{arc.role}</span>
+              <span className={styles.version}>{arc.mark} · {arc.rev}</span>
+            </div>
+            <h3 id="cat-arc" className={styles.boardName}>{arc.name}</h3>
+            <p className={styles.note}>{arc.line}</p>
+            <dl className={styles.specs}>
+              {arc.specs.map((s) => (
+                <div key={s.k}>
+                  <dt>{s.k}</dt>
+                  <dd>{s.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.fine}>{arc.limit} {arc.status}</p>
+            <div className={styles.row}>
+              <a className={styles.btn} href={mail}>
+                {b.order.label} <Arrow />
+              </a>
+              <a className={`${styles.btn} ${styles.quiet}`} href={arc.url} target="_blank" rel="noreferrer noopener">
+                Design files
+              </a>
+            </div>
+            <p className={styles.fine}>{arc.licence}. {b.order.note}</p>
+          </div>
+        </div>
+      </article>
+
+      <aside className={styles.next} aria-labelledby="cat-ion">
+        <p className={styles.nextTag}>{ion.role}</p>
+        <div>
+          <p id="cat-ion" className={styles.nextName}>{ion.name}</p>
+          <p className={styles.sunsetBody}>{ion.line}</p>
+        </div>
+        <a className={styles.inline} href={mail}>Ask about Ion ↗</a>
+      </aside>
+    </section>
+  )
+}
+
 export default function Catalyst() {
   return (
     <div className={styles.page}>
@@ -135,6 +225,13 @@ export default function Catalyst() {
           <p className={styles.release}>
             <span className={styles.releasePill}>{catalyst.release.version}</span>
             <span>{catalyst.release.note}</span>
+            <span className={styles.releaseNext}>
+              Next:{' '}
+              <a className={styles.inline} href={catalyst.next.url} target="_blank" rel="noreferrer noopener">
+                {catalyst.next.name} {catalyst.next.version}
+              </a>
+              , in development
+            </span>
           </p>
           <p className={styles.sub}>{catalyst.tagline}</p>
           <p className={styles.lede}>{catalyst.description}</p>
@@ -249,6 +346,9 @@ export default function Catalyst() {
           </aside>
         ))}
       </section>
+
+      {/* ── the boards: Arc, and Ion on the way ─────────────────────── */}
+      <Boards />
 
       {/* ── the tools around it ─────────────────────────────────────── */}
       <ConsoleShowcase />

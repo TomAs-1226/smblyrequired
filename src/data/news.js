@@ -3,6 +3,27 @@ export const newsNote = 'The latest from the shop, the field, and the community.
 
 export const news = [
   {
+    date: '2026-12',
+    title: 'Catalyst Arc, our first board',
+    blurb:
+      'Catalyst now has hardware: Arc, an open-hardware sensor co-processor for Systemcore and the roboRIO. The first boards are being made, and Catalyst Ion is next.',
+    tag: 'Engineering',
+  },
+  {
+    date: '2026-12',
+    title: 'Use code FRC5805 at Fabworks',
+    blurb:
+      'Use code FRC5805 at checkout. Fabworks will donate a percentage of all orders using this code to our team.',
+    tag: 'Sponsors',
+  },
+  {
+    date: '2026-11',
+    title: 'Catalyst 2.0 is released',
+    blurb:
+      'Catalyst 2.0.0 shipped on November 5 as the final 2.x release for Systemcore, and 2.0.1 followed on November 19.',
+    tag: 'Software',
+  },
+  {
     date: '2026-11',
     title: 'Most Improved at Beach Blitz',
     blurb:
