@@ -193,7 +193,7 @@
   letter-spacing: 0.02em;
   color: var(--accent-gold);
 }
-/* Site-wide Fabworks discount link — small, but present on every page. */
+/* Site-wide Fabworks code link — small, but present on every page. */
 .dealLink {
   display: inline-flex;
   align-items: center;

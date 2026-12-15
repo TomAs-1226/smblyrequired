@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, normalize } from 'node:path'
 
-// A static page under public/ with its own index.html (public/fabworks-discount/)
+// A static page under public/ with its own index.html (public/fabworks/)
 // is served at its folder URL by GitHub Pages, but Vite's dev and preview servers
 // only serve public files by exact name: a folder URL falls through to the app's
 // own index.html, so the link opened the home page locally. This serves the

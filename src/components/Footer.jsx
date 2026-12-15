@@ -80,11 +80,10 @@ export default function Footer() {
                 </span>
               ))}
             </p>
-            {/* Site-wide link to the Fabworks discount page: a real (non-hash) URL
-                so crawlers follow it, keyword-rich anchor text to help that page
-                rank, and the code visible on every page of the site. */}
-            <a className={styles.dealLink} href="/fabworks-discount/">
-              Fabworks discount code <strong>FRC5805</strong> — 5% off
+            {/* Site-wide link to the Fabworks page: a real (non-hash) URL so
+                crawlers follow it, and the code visible on every page. */}
+            <a className={styles.dealLink} href="/fabworks/">
+              Fabworks code <strong>FRC5805</strong> — supports the team
               <Icon name="arrowRight" size={13} className={styles.dealArrow} />
             </a>
           </div>

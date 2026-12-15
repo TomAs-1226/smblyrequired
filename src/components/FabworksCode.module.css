@@ -1,5 +1,5 @@
 /* =============================================================================
-   FabworksDiscount — the title sponsor's 5% code, made obvious on the landing
+   FabworksCode — the title sponsor's code, FRC5805, made obvious on the landing
    page. Gold-forward (sponsor prestige, scarce elsewhere), with the code as the
    loudest element. Tokens only; matches the site's telemetry identity.
    ============================================================================= */
@@ -44,6 +44,13 @@
   max-width: 52ch;
 }
 .body strong {
+  color: var(--text-primary);
+}
+.body + .body {
+  margin-top: var(--sp-3);
+}
+/* Fabworks' own sentence: the one line this band exists to say. */
+.pledge {
   color: var(--text-primary);
 }
 

@@ -3,15 +3,16 @@ import Section from './Section'
 import Eyebrow from './Eyebrow'
 import Reveal from './Reveal'
 import Icon from './Icon'
-import styles from './FabworksDiscount.module.css'
+import styles from './FabworksCode.module.css'
 
-// Our title sponsor's discount, made obvious. Fabworks sponsors Team 5805 and
-// gives a 5% code (FRC5805) — this band puts the code on the landing page and
-// links to the dedicated, SEO-optimised /fabworks-discount/ page. The code is
-// real text (crawlable, selectable) with one-tap copy layered on top.
+// Our title sponsor's code, made obvious. Since December 2026 FRC5805 is not a
+// discount: the buyer pays the normal price and Fabworks donates a percentage of
+// the order to the team. The wording below is the sentence Fabworks asked us to
+// use; do not paraphrase it into a saving. The band links to /fabworks/. The code
+// is real text (crawlable, selectable) with one-tap copy layered on top.
 const CODE = 'FRC5805'
 
-export default function FabworksDiscount() {
+export default function FabworksCode() {
   const [copied, setCopied] = useState(false)
 
   const copy = () => {
@@ -24,25 +25,28 @@ export default function FabworksDiscount() {
   }
 
   return (
-    <Section id="fabworks-discount">
+    <Section id="fabworks">
       <Reveal className={styles.band} y={28}>
         <span className={styles.field} aria-hidden="true" />
 
         <div className={styles.copyCol}>
           <Eyebrow>Our sponsor · Fabworks</Eyebrow>
           <h2 className={styles.heading}>
-            Get <span className={styles.gold}>5% off Fabworks</span> with code FRC5805
+            Order from Fabworks, <span className={styles.gold}>fund Team 5805</span>
           </h2>
+          <p className={`${styles.body} ${styles.pledge}`}>
+            Use code FRC5805 at checkout. Fabworks will donate a percentage of all orders using this
+            code to our team.
+          </p>
           <p className={styles.body}>
-            <strong>Fabworks</strong> — instant-quote, laser-cut &amp; bent sheet-metal parts — proudly
-            sponsors Team&nbsp;5805. Use our Fabworks discount code at checkout to take 5% off your
-            order.
+            <strong>Fabworks</strong> makes instant-quote laser-cut and bent sheet-metal parts. Ordering
+            parts at work? Enter the code on each order so it counts.
           </p>
         </div>
 
         <div className={styles.actionCol}>
-          <button type="button" className={styles.codeBtn} onClick={copy} aria-label={`Copy Fabworks discount code ${CODE}`}>
-            <span className={styles.codeLabel}>Discount code</span>
+          <button type="button" className={styles.codeBtn} onClick={copy} aria-label={`Copy Fabworks code ${CODE}`}>
+            <span className={styles.codeLabel}>Code at checkout</span>
             <span className={styles.codeVal}>{CODE}</span>
             <span className={styles.codeHint}>
               <Icon name={copied ? 'check' : 'external'} size={13} />
@@ -59,8 +63,8 @@ export default function FabworksDiscount() {
             >
               Shop Fabworks <Icon name="arrowRight" className="arrow" />
             </a>
-            {/* A real (non-hash) URL: the dedicated, indexable discount page. */}
-            <a className={styles.more} href="/fabworks-discount/">
+            {/* A real (non-hash) URL: the dedicated, indexable page. */}
+            <a className={styles.more} href="/fabworks/">
               How the code works
               <Icon name="arrowRight" size={14} />
             </a>
