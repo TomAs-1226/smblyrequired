@@ -178,7 +178,7 @@ export default function HomeTeasers() {
           <span className={styles.ctaField} aria-hidden="true" />
           <div className={styles.ctaInner}>
             <p className={styles.ctaKicker}>
-              <span className="data-tag data-tag--gold">PARTNER // 2026</span>
+              <span className="data-tag data-tag--gold">PARTNER // 2027</span>
             </p>
             <SplitHeading as="h2" className={styles.ctaHeading}>
               Build the future with us.

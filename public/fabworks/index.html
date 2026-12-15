@@ -176,45 +176,51 @@
         line-height: 1.5;
         color: var(--text);
       }
-      .codeRow {
+      /* The code is the button: one tap copies it, as on the landing page. */
+      .codeBtn {
         display: inline-flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 12px;
-      }
-      .code {
-        font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Menlo, monospace;
-        font-size: clamp(1.6rem, 6vw, 2.3rem);
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        color: var(--text);
+        gap: 6px;
+        width: min(100%, 360px);
+        padding: 18px 24px 16px;
+        font: inherit;
+        color: inherit;
         background: var(--void);
-        border: 1px dashed var(--line-strong);
-        border-radius: 12px;
-        padding: 10px 24px;
-        user-select: all;
-      }
-      .copyBtn {
-        font-family: var(--display);
-        font-size: 0.9rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--text);
-        background: var(--surface-2);
-        border: 1px solid var(--line-strong);
-        border-radius: 999px;
-        min-height: 48px;
-        padding: 0 22px;
+        border: 1px solid rgba(91, 155, 234, 0.35);
+        border-radius: 16px;
+        box-shadow: inset 0 1px 0 rgba(214, 232, 255, 0.06);
         cursor: pointer;
         transition: border-color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
       }
-      .copyBtn:active {
-        transform: scale(0.97);
+      .codeBtn:active {
+        transform: scale(0.98);
       }
-      .copyBtn:focus-visible {
+      .codeBtn:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 3px;
         border-color: var(--blue);
+      }
+      .codeLabel {
+        font-family: var(--display);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .code {
+        font-family: var(--display);
+        font-size: clamp(2rem, 8vw, 2.6rem);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        line-height: 1;
+        color: var(--blue);
+      }
+      .codeHint {
+        font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
       }
       .cta {
         display: inline-flex;
@@ -245,7 +251,7 @@
         .home:hover {
           color: var(--blue);
         }
-        .copyBtn:hover {
+        .codeBtn:hover {
           border-color: var(--blue);
         }
         .cta:hover {
@@ -350,10 +356,11 @@
       </p>
 
       <section class="codeCard" aria-label="Fabworks code FRC5805">
-        <div class="codeRow">
+        <button class="codeBtn" id="copy" type="button" aria-label="Copy code FRC5805">
+          <span class="codeLabel">Code at checkout</span>
           <span class="code" id="code">FRC5805</span>
-          <button class="copyBtn" id="copy" type="button">Copy code</button>
-        </div>
+          <span class="codeHint" id="hint">Tap to copy</span>
+        </button>
         <p class="pledge">
           Use code FRC5805 at checkout. Fabworks will donate a percentage of all orders using this
           code to our team.
@@ -399,12 +406,15 @@
       (function () {
         var btn = document.getElementById('copy')
         var toast = document.getElementById('toast')
+        var hint = document.getElementById('hint')
         if (!btn) return
         btn.addEventListener('click', function () {
           var done = function () {
             toast.classList.add('show')
+            hint.textContent = 'Copied'
             setTimeout(function () {
               toast.classList.remove('show')
+              hint.textContent = 'Tap to copy'
             }, 1600)
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {

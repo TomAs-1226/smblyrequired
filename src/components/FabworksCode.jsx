@@ -12,7 +12,8 @@ import styles from './FabworksCode.module.css'
 // is real text (crawlable, selectable) with one-tap copy layered on top.
 const CODE = 'FRC5805'
 
-export default function FabworksCode() {
+// `eyebrow` and `id` let the Sponsor page reuse the band with its own introduction.
+export default function FabworksCode({ eyebrow = 'Our sponsor · Fabworks', id = 'fabworks' }) {
   const [copied, setCopied] = useState(false)
 
   const copy = () => {
@@ -25,12 +26,12 @@ export default function FabworksCode() {
   }
 
   return (
-    <Section id="fabworks">
+    <Section id={id}>
       <Reveal className={styles.band} y={28}>
         <span className={styles.field} aria-hidden="true" />
 
         <div className={styles.copyCol}>
-          <Eyebrow>Our sponsor · Fabworks</Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className={styles.heading}>
             Order from Fabworks, <span className={styles.gold}>fund Team 5805</span>
           </h2>
