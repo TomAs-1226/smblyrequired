@@ -21,6 +21,9 @@
   padding: clamp(40px, 7vw, 96px) clamp(20px, 3.4vw, 56px) clamp(72px, 9vw, 140px);
   display: grid;
   gap: clamp(88px, 11vw, 168px);
+  /* The hero's key light and its huge "2.0" reach past the edges on purpose; clip them here so the
+     page never scrolls sideways. `clip`, not `hidden`: no scroll container, so sticky still works. */
+  overflow-x: clip;
 }
 
 /* ── type ─────────────────────────────────────────────────────────────── */
@@ -718,14 +721,14 @@
 .boardStage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1200 / 898;
-  display: grid;
-  place-items: center;
+  /* Set per board from its tallest render (BoardCard), so no view overflows the frame. */
+  aspect-ratio: var(--stage-ratio, 4 / 3);
   border-radius: 14px;
   background: radial-gradient(60% 50% at 50% 62%, rgba(233, 69, 96, 0.13), transparent 70%);
 }
 .boardShot {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -798,42 +801,37 @@
   color: var(--text-faint);
 }
 
-/* Ion: announced, not shown. A dashed outline for a board that does not exist yet. */
-.next {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 32px);
-  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.6vw, 34px);
-  border-radius: 22px;
-  border: 1px dashed rgba(233, 69, 96, 0.4);
-}
-.nextTag {
+.price {
   margin: 0;
-  padding: 4px 11px;
-  border-radius: var(--r-pill);
-  font-size: 0.68rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.price span {
+  font-family: var(--font-body, inherit);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.boardRole {
+  margin: -6px 0 0;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cat-signal-ink);
-  box-shadow: inset 0 0 0 1px var(--border-accent);
 }
-.nextName {
-  margin: 0 0 4px;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
+/* A board still to come: an outline pill instead of a filled one. */
+.board[data-coming] .pill {
+  color: var(--cat-signal-ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-accent);
 }
 @media (max-width: 900px) {
   .board .boardCore {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .next {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
   }
 }
 @media (max-width: 480px) {

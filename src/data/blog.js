@@ -13,14 +13,14 @@ export const posts = [
       caption: 'Catalyst Arc Mk I, Rev D, as rendered from its design files',
     },
     excerpt:
-      'Catalyst now has hardware. Arc is a small Linux board that sits beside Systemcore or a roboRIO and tells the robot where it is. The first boards are being made, and Catalyst Ion is next.',
+      'Catalyst now has hardware. Arc is a small Linux board that sits beside Systemcore or a roboRIO and tells the robot where it is. The first boards are being made, and Catalyst Ion, a network and CAN co-processor, is next.',
     body: [
       'For a year Catalyst has been software: the library, the Console, the tools around them. Catalyst Arc is the first piece of Catalyst you can hold. It is a 94 by 58 millimetre, four-layer board that runs Linux on a Rockchip RK3506G2, and it is meant to sit next to the robot controller as a sensor co-processor.',
       'It runs from the robot’s power, carries its own gyro and accelerometer, reads eight digital sensors in the same pin order as the roboRIO’s DIO ports and one analog sensor, takes a USB camera and an optical-flow floor sensor, and reports to Systemcore or a roboRIO over Ethernet, CAN FD or USB. It is a sensor hub, not a vision computer.',
       'Arc reached revision D before a single board was made. Each revision answered a question about a board that lives on a robot rather than a bench: what happens on a brownout, on a shorted sensor cable, on 12 volts landing on a sensor pin at a competition, on a power interruption at the wrong moment. Every one of those was worked through on paper and in simulation, and the README lists what is still unproven.',
       'The first boards were ordered on December 12. When they arrive they go through bench bring-up before one goes near a robot, and we will post what we find, good or bad.',
-      'Arc is open hardware under the CERN-OHL-P licence: the schematic, the board, the scripts that generate them and the fabrication files are all on GitHub. Teams that would rather not build their own can order boards from us; the Catalyst page says how.',
-      'Arc is the first board in a series. Catalyst Ion comes next, and we will say what it does when it is ready to show.',
+      'Arc is open hardware under the CERN-OHL-P licence: the schematic, the board, the scripts that generate them and the fabrication files are all on GitHub. Teams that would rather not build their own can order one from us for $150; the Catalyst page says how.',
+      'Arc is the first board in a series. The second, Catalyst Ion, is the robot’s network with a Linux computer in the middle of it: a five-port gigabit Ethernet switch, CAN FD, two USB ports and a fan header on a 100 by 90 millimetre, six-layer board, built to work alongside Arc. It is designed and fully routed, and we plan to make the first boards at the start of the 2027 season, once we know what the robot needs.',
     ],
   },
   {

@@ -6,7 +6,7 @@ export const news = [
     date: '2026-12',
     title: 'Catalyst Arc, our first board',
     blurb:
-      'Catalyst now has hardware: Arc, an open-hardware sensor co-processor for Systemcore and the roboRIO. The first boards are being made, and Catalyst Ion is next.',
+      'Catalyst now has hardware: Arc, an open-hardware sensor co-processor for Systemcore and the roboRIO, $150 from the team. Catalyst Ion, a network and CAN co-processor, is next.',
     tag: 'Engineering',
   },
   {
