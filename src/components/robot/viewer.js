@@ -10,6 +10,7 @@ import { buildDrivebase, X1 } from './drivebase'
  * then settles back to the rest angle. Vertical swipes on a phone still scroll the page (touch-action:
  * pan-y on the canvas). It renders only while on screen, and not at all once it has stopped moving.
  *
+ *   rest: the tilt it settles back to, radians above the horizon (boards sit higher than robots)
  *   model: { file: 'genesis.glb' }   a display bake (tools/display-cad.mjs), materials named by class
  *          { kind: 'drivebase' }     Catalyst X1, built like Catalyst Console builds it
  */
@@ -56,7 +57,7 @@ function restyle(root, glassy) {
   })
 }
 
-export function createViewer({ canvas, models, model, onProgress, onReady, onError, onInteract, glassy = true, reduced = false, az = 0.7 }) {
+export function createViewer({ canvas, models, model, onProgress, onReady, onError, onInteract, glassy = true, reduced = false, az = 0.7, rest = REST_EL }) {
   const { renderer, scene, camera } = createStudio(canvas, { fov: 26 })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
   const turntable = new THREE.Group()
@@ -71,7 +72,7 @@ export function createViewer({ canvas, models, model, onProgress, onReady, onErr
   let frame = { centre: new THREE.Vector3(0, 0.4, 0), radius: 0.8 }
   let modules = []
 
-  const view = { yaw: az, el: REST_EL, vYaw: 0, idle: reduced ? 0 : SPIN, since: 99, dragging: false }
+  const view = { yaw: az, el: rest, vYaw: 0, idle: reduced ? 0 : SPIN, since: 99, dragging: false }
   let drive = 0 // X1's demo clock
 
   function adopt(root) {
@@ -197,8 +198,8 @@ export function createViewer({ canvas, models, model, onProgress, onReady, onErr
       view.yaw += (view.vYaw + view.idle) * dt
       /* Tilt settles back to rest, critically damped. */
       const k = 1 - Math.exp(-dt / 0.28)
-      view.el += (REST_EL - view.el) * k
-      moving = Math.abs(view.vYaw) > 0.002 || view.idle > 0 || Math.abs(view.el - REST_EL) > 0.0005
+      view.el += (rest - view.el) * k
+      moving = Math.abs(view.vYaw) > 0.002 || view.idle > 0 || Math.abs(view.el - rest) > 0.0005
     }
 
     /* X1 exercises its modules the way a drivebase on a bench does: steer through a slow sweep, wheels

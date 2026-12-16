@@ -203,66 +203,8 @@ export const catalystTools = {
    (AUDIT.md, rev A build a17, 2026-12-13), whose design files are not published yet. Neither board has
    been powered, and the copy must keep saying so until bench bring-up has passed. Arc's price is the
    team's (December 2026); Ion has none until the team sets one. Ordering: by email to the team. */
+// The Catalyst page's hardware section. The boards themselves are in src/data/boards.js.
 export const catalystBoards = {
   title: 'Catalyst, in copper.',
-  lede: 'The library runs the robot. The boards give it more to work with: designed by our team, built for robots running Catalyst 2.0 — and you can order them from us.',
-  order: {
-    email: 'robotics@smhs.org',
-    subject: 'Catalyst boards',
-    label: 'Order from Team 5805',
-    note: 'Email us with the board and how many. We reply with where the next batch stands.',
-  },
-  boards: [
-    {
-      id: 'arc',
-      name: 'Catalyst Arc',
-      mark: 'Mk I',
-      rev: 'Rev D',
-      role: 'Sensor co-processor',
-      price: '$150',
-      priceNote: 'per board',
-      line: 'A small Linux board that tells the robot where it is. It runs from the robot’s power, carries its own gyro and accelerometer, reads eight digital sensors and an analog one, takes a USB camera, and reports to Systemcore or a roboRIO over Ethernet, CAN FD or USB.',
-      specs: [
-        { k: 'Board', v: '94 × 58 mm, 4 layers' },
-        { k: 'Processor', v: 'Rockchip RK3506G2, running Linux' },
-        { k: 'On board', v: 'Gyro and accelerometer' },
-        { k: 'Sensors', v: '8 digital ports in roboRIO DIO order, 1 analog, Qwiic, optical flow' },
-        { k: 'Links', v: 'Ethernet 10/100 · CAN FD · USB-C · USB camera' },
-        { k: 'Power', v: '6.5–20 V, from a PDH or VRM output' },
-      ],
-      limit: 'A sensor hub, not a vision computer.',
-      status: 'The first boards were ordered on December 12, 2026. Until they arrive and pass bench bring-up, everything about Arc is checked in software only.',
-      views: ['Angle', 'Top'],
-      licence: 'Open hardware · CERN-OHL-P v2',
-      url: 'https://github.com/TomAs-1226/CatalystArc',
-      shots: [
-        { src: 'photos/catalyst/arc-angle.webp', w: 1200, h: 898, alt: 'Catalyst Arc Mk I, rendered at an angle: a black four-layer board with a green six-way screw terminal, a row of three-pin sensor headers, the processor under a shield outline, a microSD slot and an Ethernet footprint. The silkscreen reads Catalyst Arc Mk I, 5805, and "Caution: may become self-aware".' },
-        { src: 'photos/catalyst/arc-top.webp', w: 1200, h: 803, alt: 'Catalyst Arc Mk I from above, showing its labelled power rails, sensor ports 1 to 8 and A, the Qwiic and camera connectors, and the Catalyst bolt.' },
-      ],
-    },
-    {
-      id: 'ion',
-      name: 'Catalyst Ion',
-      mark: 'Mk I',
-      rev: 'Rev A',
-      role: 'Network + CAN co-processor',
-      coming: true,
-      line: 'The robot’s network, with a Linux computer in the middle of it. A five-port gigabit Ethernet switch, CAN FD, two USB ports and a fan header on one board, built to work alongside Arc.',
-      specs: [
-        { k: 'Board', v: '100 × 90 mm, 6 layers' },
-        { k: 'Processor', v: 'Allwinner H616, 512 MB, boots from microSD' },
-        { k: 'Network', v: '5-port gigabit Ethernet switch' },
-        { k: 'Robot bus', v: 'CAN FD, with a switchable terminator' },
-        { k: 'USB', v: '2 × USB-A host · USB-C for bench power and flashing' },
-        { k: 'Power', v: '7–20 V, reverse-polarity, surge and fuse protected' },
-      ],
-      limit: 'Runs with stick-on heat sinks and a fan in its case.',
-      status: 'Designed and fully routed, not built yet. We plan to make the first boards at the start of the 2027 season, once we know what the robot needs, and the design may change before then.',
-      views: ['Angle', 'Top'],
-      shots: [
-        { src: 'photos/catalyst/ion-angle.webp', w: 1200, h: 947, alt: 'Catalyst Ion Mk I, rendered at an angle: a black board with five Ethernet jacks along the back edge, two heat sinks over the processor and switch chips, two USB-A ports, a USB-C port, a microSD slot and a green six-way screw terminal.' },
-        { src: 'photos/catalyst/ion-top.webp', w: 1200, h: 1153, alt: 'Catalyst Ion Mk I from above, its silkscreen labelled Gigabit switch, Yes we can FD, ports ETH1 to ETH5, USB1 and USB2, and SMbly Required 5805.' },
-      ],
-    },
-  ],
+  lede: 'The library runs the robot. The boards give it more to work with: a sensor hub, a network and CAN co-processor and an optical odometry sensor, designed by our team for robots running Catalyst 2.0. You can order them from us.',
 }

@@ -177,7 +177,7 @@ export default function Nav() {
           <nav className={styles.desktop} aria-label="Primary">
             <ul className={styles.links}>
               {navLinks.map((l) => {
-                const active = path === l.path
+                const active = path === l.path || path.startsWith(`${l.path}/`)
                 return (
                   <li key={l.path} className={l.primary ? undefined : styles.secondary}>
                     <a

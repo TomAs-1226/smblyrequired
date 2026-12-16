@@ -2,6 +2,27 @@
 // (#/blog/<slug>). `body` is an array of paragraphs. Keep it real.
 export const posts = [
   {
+    slug: 'catalyst-hardware',
+    date: '2026-12',
+    title: 'Catalyst hardware: Arc, Ion and Quark',
+    tag: 'Engineering',
+    author: 'Team 5805',
+    photo: {
+      src: 'photos/catalyst/quark-angle.webp',
+      alt: 'A render of Catalyst Quark Mk I from the side that faces the floor: a small black board with a microcontroller, an optical-flow sensor, four white lights and a USB-C port',
+      caption: 'Catalyst Quark Mk I, the newest of the three boards, as rendered from its design files',
+    },
+    excerpt:
+      'Our boards have a home of their own on the site: Arc, Ion and a third, Quark, an optical odometry sensor. Each has a page with a 3D model you can turn, its full specification and where it stands, and you can order them from us.',
+    body: [
+      'Catalyst Arc was the first board. It is not the only one, and the boards now have a section of the site to themselves, under PCBs in the menu. Each board has its own page with a 3D model you can drag to turn, made from the same KiCad file as the board, alongside its full specification, its connectors, what is still unproven and how to order one.',
+      'The third board is Catalyst Quark, a 70 by 44 millimetre optical odometry sensor. It looks down at the carpet: a PixArt PMW3901 optical-flow sensor tracks how far the robot has moved, a gyro tracks its heading, a colour sensor sees the floor and four white lights keep the image bright, while an STM32 microcontroller does the work and reports the result. It mounts 8 to 15 centimetres above the floor on four 10-32 screws.',
+      'Quark comes in two builds on one board. The base build talks over USB. Quark Pro adds a 12 volt input, CAN FD on the robot’s bus and a laser height sensor, so it can sit on the robot without a computer next to it.',
+      'Together the three cover a robot from the carpet to the controller: Quark watches the floor, Arc gathers every sensor, and Ion carries it all onto one network and one CAN bus with Systemcore. Each also works on its own.',
+      'Arc’s first boards are on order. Ion and Quark are designed and routed but not built yet: we plan to make Ion’s first boards at the start of the 2027 season, and Quark has no date yet. Arc is $150 a board; Ion and Quark can be reserved now and get a price before their first batch. The order page writes the email for you, and nothing is paid on the site.',
+    ],
+  },
+  {
     slug: 'catalyst-arc',
     date: '2026-12',
     title: 'Catalyst Arc: our first board',
@@ -19,7 +40,7 @@ export const posts = [
       'It runs from the robot’s power, carries its own gyro and accelerometer, reads eight digital sensors in the same pin order as the roboRIO’s DIO ports and one analog sensor, takes a USB camera and an optical-flow floor sensor, and reports to Systemcore or a roboRIO over Ethernet, CAN FD or USB. It is a sensor hub, not a vision computer.',
       'Arc reached revision D before a single board was made. Each revision answered a question about a board that lives on a robot rather than a bench: what happens on a brownout, on a shorted sensor cable, on 12 volts landing on a sensor pin at a competition, on a power interruption at the wrong moment. Every one of those was worked through on paper and in simulation, and the README lists what is still unproven.',
       'The first boards were ordered on December 12. When they arrive they go through bench bring-up before one goes near a robot, and we will post what we find, good or bad.',
-      'Arc is open hardware under the CERN-OHL-P licence: the schematic, the board, the scripts that generate them and the fabrication files are all on GitHub. Teams that would rather not build their own can order one from us for $150; the Catalyst page says how.',
+      'Arc is open hardware under the CERN-OHL-P licence: the schematic, the board, the scripts that generate them and the fabrication files are all on GitHub. Teams that would rather not build their own can order one from us for $150 on the PCBs page.',
       'Arc is the first board in a series. The second, Catalyst Ion, is the robot’s network with a Linux computer in the middle of it: a five-port gigabit Ethernet switch, CAN FD, two USB ports and a fan header on a 100 by 90 millimetre, six-layer board, built to work alongside Arc. It is designed and fully routed, and we plan to make the first boards at the start of the 2027 season, once we know what the robot needs.',
     ],
   },

@@ -30,8 +30,11 @@ const loaders = {
   '/blog': () => import('./components/BlogIndex'),
   '/donate': () => import('./components/Donate'),
   '/arcade': () => import('./pages/ArcadePage'),
+  '/pcbs': () => import('./pages/PcbsPage'),
 }
 const RobotDetail = lazy(() => import('./components/RobotDetail'))
+const BoardPage = lazy(() => import('./components/hardware/BoardPage'))
+const OrderPage = lazy(() => import('./components/hardware/OrderPage'))
 const BlogPost = lazy(() => import('./components/BlogPost'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 // The portal pulls in the Firebase client, and the overwhelming majority of
@@ -55,6 +58,8 @@ function prefetchPages() {
     for (const load of Object.values(loaders)) load().catch(() => {})
     import('./components/RobotDetail').catch(() => {})
     import('./components/BlogPost').catch(() => {})
+    import('./components/hardware/BoardPage').catch(() => {})
+    import('./components/hardware/OrderPage').catch(() => {})
   }
   if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 6000 })
   else setTimeout(run, 4000)
@@ -65,6 +70,9 @@ function resolve(path) {
   if (ROUTES[path]) return [ROUTES[path], {}]
   if (path.startsWith('/robots/')) return [RobotDetail, { slug: path.slice(8) }]
   if (path.startsWith('/blog/')) return [BlogPost, { slug: path.slice(6) }]
+  if (path === '/pcbs/order') return [OrderPage, { pick: '' }]
+  if (path.startsWith('/pcbs/order/')) return [OrderPage, { pick: path.slice(12) }]
+  if (path.startsWith('/pcbs/')) return [BoardPage, { id: path.slice(6) }]
   // `/portal` and `/portal/<panel>` both resolve here; the panel decides its own
   // gate. Nothing about the portal is reachable without a session — but the
   // route existing is not itself a leak, since every read is behind the security rules.

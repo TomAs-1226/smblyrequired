@@ -6,6 +6,7 @@ import {
   catalyst, catalystGlance, catalystSunset, catalystLines, catalystPillars, catalystExample, catalystConsole, catalystApp, catalystTools,
   catalystBoards,
 } from '../data/catalyst'
+import BoardLineup from './hardware/BoardLineup'
 import styles from './Catalyst.module.css'
 
 // The Catalyst page: what the library is, the two lines a team can install today, what 2.0 adds (by
@@ -113,88 +114,7 @@ function ConsoleShowcase() {
   )
 }
 
-/* One board: its renders with a view switch (like the Console's), then what it is, its specs and how
-   to get one. A board still to come says so in its pill and offers a question instead of an order. */
-function BoardCard({ board, order }) {
-  const [view, setView] = useState(0)
-  const subject = `${order.subject}: ${board.name}`
-  const mail = `mailto:${order.email}?subject=${encodeURIComponent(subject)}`
-  const head = `cat-${board.id}`
-  // The frame takes the tallest render's shape, so switching views never changes the layout.
-  const ratio = board.shots.reduce((r, s) => Math.max(r, s.h / s.w), 0)
-  return (
-    <article className={`${styles.card} ${styles.board}`} aria-labelledby={head} data-coming={board.coming || undefined}>
-      <div className={`${styles.cardCore} ${styles.boardCore}`}>
-        <div className={styles.boardArt}>
-          <div className={styles.boardStage} style={{ '--stage-ratio': `1 / ${ratio}` }}>
-            {board.shots.map((s, i) => (
-              <img
-                key={s.src}
-                src={s.src}
-                alt={s.alt}
-                className={styles.boardShot}
-                data-on={i === view || undefined}
-                loading="lazy"
-                width={s.w}
-                height={s.h}
-              />
-            ))}
-          </div>
-          <div className={styles.switch} role="tablist" aria-label={`${board.name} views`}>
-            {board.shots.map((s, i) => (
-              <button
-                key={s.src}
-                type="button"
-                role="tab"
-                aria-selected={i === view}
-                className={styles.switchBtn}
-                onClick={() => setView(i)}
-              >
-                {board.views[i]}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.boardInfo}>
-          <div className={styles.lineTop}>
-            <span className={styles.pill}>{board.coming ? 'Coming' : board.role}</span>
-            <span className={styles.version}>{board.mark} · {board.rev}</span>
-          </div>
-          <h3 id={head} className={styles.boardName}>{board.name}</h3>
-          {board.coming && <p className={styles.boardRole}>{board.role}</p>}
-          <p className={styles.note}>{board.line}</p>
-          <dl className={styles.specs}>
-            {board.specs.map((s) => (
-              <div key={s.k}>
-                <dt>{s.k}</dt>
-                <dd>{s.v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className={styles.fine}>{board.limit} {board.status}</p>
-          {board.price && (
-            <p className={styles.price}>
-              {board.price} <span>{board.priceNote}</span>
-            </p>
-          )}
-          <div className={styles.row}>
-            <a className={board.coming ? `${styles.btn} ${styles.quiet}` : styles.btn} href={mail}>
-              {board.coming ? `Ask about ${board.name.replace('Catalyst ', '')}` : order.label} <Arrow />
-            </a>
-            {board.url && (
-              <a className={`${styles.btn} ${styles.quiet}`} href={board.url} target="_blank" rel="noreferrer noopener">
-                Design files
-              </a>
-            )}
-          </div>
-          {!board.coming && <p className={styles.fine}>{board.licence}. {order.note}</p>}
-        </div>
-      </div>
-    </article>
-  )
-}
-
+/* The hardware in brief: the three boards as links to their own pages (#/pcbs). */
 function Boards() {
   const b = catalystBoards
   return (
@@ -204,7 +124,11 @@ function Boards() {
         <h2 id="cat-boards" className={styles.h2}>{b.title}</h2>
         <p className={styles.lede}>{b.lede}</p>
       </div>
-      {b.boards.map((board) => <BoardCard key={board.id} board={board} order={b.order} />)}
+      <BoardLineup />
+      <div className={styles.row}>
+        <a className={styles.btn} href="#/pcbs">All about the boards <Arrow /></a>
+        <a className={`${styles.btn} ${styles.quiet}`} href="#/pcbs/order">Order boards</a>
+      </div>
     </section>
   )
 }

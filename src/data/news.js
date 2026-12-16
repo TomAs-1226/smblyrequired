@@ -4,6 +4,13 @@ export const newsNote = 'The latest from the shop, the field, and the community.
 export const news = [
   {
     date: '2026-12',
+    title: 'Catalyst hardware gets its own pages',
+    blurb:
+      'Arc, Ion and the new Catalyst Quark, an optical odometry sensor, each have a page under PCBs with a 3D model, full specs and ordering.',
+    tag: 'Engineering',
+  },
+  {
+    date: '2026-12',
     title: 'Catalyst Arc, our first board',
     blurb:
       'Catalyst now has hardware: Arc, an open-hardware sensor co-processor for Systemcore and the roboRIO, $150 from the team. Catalyst Ion, a network and CAN co-processor, is next.',

@@ -8,7 +8,7 @@ import styles from './RobotViewer.module.css'
 
 const MODELS = `${import.meta.env.BASE_URL}models/`
 
-export default function RobotViewer({ model, label, az, onFail }) {
+export default function RobotViewer({ model, label, az, rest, onFail }) {
   const canvas = useRef(null)
   const [progress, setProgress] = useState(0)
   const [state, setState] = useState('idle') // idle → loading → ready | failed
@@ -30,6 +30,7 @@ export default function RobotViewer({ model, label, az, onFail }) {
               models: MODELS,
               model,
               az,
+              rest,
               reduced: prefersReducedMotion(),
               /* The transmission pass draws the scene twice; phones get the cheaper polycarbonate. */
               glassy: !window.matchMedia('(max-width: 760px)').matches,
@@ -51,7 +52,7 @@ export default function RobotViewer({ model, label, az, onFail }) {
       io.disconnect()
       dispose?.()
     }
-  }, [model, az])
+  }, [model, az, rest])
 
   return (
     <div className={styles.viewer} data-state={state}>
