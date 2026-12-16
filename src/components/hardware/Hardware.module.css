@@ -44,53 +44,165 @@
   transform: scale(0.97);
 }
 
-/* ── overview hero: copy and a stack of renders ──────────────────────────── */
+/* ── overview hero: copy, then the family on one bench ───────────────────── */
 .hero {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-  min-height: min(76vh, 720px);
+  gap: clamp(40px, 6vw, 80px);
 }
 .hero::before {
   content: '';
   position: absolute;
-  inset: -20% -10% -10% 25%;
+  inset: 20% -10% -8%;
   z-index: -1;
-  background: radial-gradient(55% 55% at 65% 45%, rgba(233, 69, 96, 0.14), rgba(233, 69, 96, 0.03) 45%, transparent 75%);
+  background: radial-gradient(50% 45% at 50% 70%, rgba(233, 69, 96, 0.13), rgba(233, 69, 96, 0.03) 50%, transparent 75%);
   pointer-events: none;
 }
 .heroCopy {
-  min-width: 0;
+  display: grid;
+  justify-items: center;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
 }
 .heroCopy .h1 {
-  font-size: clamp(2.3rem, 4.6vw, 4.2rem);
+  font-size: clamp(2.4rem, 5.4vw, 4.8rem);
 }
-.stack {
-  position: relative;
-  aspect-ratio: 1 / 0.86;
+.heroCopy .lede {
+  max-width: 62ch;
 }
-.stack img {
-  position: absolute;
+.heroCta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Each board's column is as wide as the board is, so the three read at their true sizes. The art and
+   the captions are two shared rows (subgrid), so every board stands on the same line whatever its
+   caption wraps to. */
+.shelf {
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-rows: auto auto;
+  column-gap: clamp(16px, 3vw, 44px);
+  row-gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shelf li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.shelfItem {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.shelfArt {
+  display: block;
+  align-self: end;
+  width: 100%;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.shelfArt img {
+  display: block;
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55));
 }
-.stackIon {
-  top: 0;
-  right: 0;
-  width: 62%;
+.shelfCaption {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hairline);
 }
-.stackArc {
-  top: 30%;
-  left: 0;
-  width: 66%;
+.shelfName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
-.stackQuark {
-  right: 4%;
-  bottom: 0;
-  width: 46%;
+.shelfRole {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+.shelfMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .shelfItem:hover .shelfArt {
+    transform: translateY(-6px);
+  }
+  .shelfItem:hover .shelfName {
+    color: var(--cat-signal-ink);
+  }
+}
+.shelfItem:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: var(--r-md);
+}
+.shelfItem:focus-visible .shelfArt {
+  transform: translateY(-6px);
+}
+.shelfItem:active .shelfArt {
+  transform: scale(0.98);
+  transition-duration: var(--dur-press);
+}
+
+/* ── features ───────────────────────────────────────────────────────────── */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-hairline);
+}
+.feature {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 26px 26px 30px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.feature:not(:nth-child(3n + 1)) {
+  padding-left: 26px;
+  border-left: 1px solid var(--border-hairline);
+}
+.featureNum {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cat-signal-ink);
+}
+.featureTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 /* ── the lineup ─────────────────────────────────────────────────────────── */
@@ -226,7 +338,8 @@
   color: var(--cat-signal-ink);
   box-shadow: inset 0 0 0 1px var(--border-accent);
 }
-.stage[data-stage='ordered'] {
+.stage[data-stage='ordered'],
+.stage[data-stage='production'] {
   color: var(--bg-void);
   background: var(--cat-signal-ink);
   box-shadow: none;
@@ -1112,19 +1225,22 @@
 }
 
 @media (max-width: 900px) {
-  .hero,
   .boardHero,
   .split,
   .specGrid,
   .statusGrid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero {
-    min-height: 0;
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .stack {
-    order: -1;
-    width: min(100%, 560px);
+  .feature:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .feature:nth-child(even) {
+    padding-left: 22px;
+    border-left: 1px solid var(--border-hairline);
   }
   .viewer {
     position: static;
@@ -1146,6 +1262,29 @@
 }
 
 @media (max-width: 640px) {
+  /* On a phone the bench becomes a row to swipe through, one board and a bit of the next. */
+  .shelf {
+    grid-template-columns: repeat(3, 74%);
+    column-gap: 14px;
+    margin: 0 calc(-1 * clamp(20px, 3.4vw, 56px));
+    padding: 0 clamp(20px, 3.4vw, 56px) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .shelf::-webkit-scrollbar {
+    display: none;
+  }
+  .shelf li {
+    scroll-snap-align: center;
+  }
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feature:nth-child(n) {
+    padding: 22px 0 24px;
+    border-left: 0;
+  }
   .back {
     margin-bottom: -32px;
   }

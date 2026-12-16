@@ -129,6 +129,24 @@ export default function BoardPage({ id }) {
         </dl>
       </Reveal>
 
+      <section className={cat.block} aria-labelledby="hw-feat">
+        <div className={cat.blockHead}>
+          <p className={cat.kicker}><b>Features</b> · {board.name}</p>
+          <h2 id="hw-feat" className={cat.h2}>What it does.</h2>
+        </div>
+        <Reveal>
+          <ul className={hw.features}>
+            {board.features.map((f, i) => (
+              <li key={f.t} className={hw.feature}>
+                <span className={hw.featureNum}>{String(i + 1).padStart(2, '0')}</span>
+                <h3 className={hw.featureTitle}>{f.t}</h3>
+                <p className={cat.note}>{f.d}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
+
       {board.builds && (
         <section className={cat.block} aria-labelledby="hw-builds">
           <div className={cat.blockHead}>
@@ -228,7 +246,7 @@ export default function BoardPage({ id }) {
         <div className={hw.orderBandCopy}>
           <p className={cat.kicker}><b>Get one</b></p>
           <h2 id="hw-get" className={cat.h2}>{board.price ? `${board.short}, ${money(board.price)} a board.` : `Reserve ${board.short}.`}</h2>
-          <p className={cat.lede}>{board.price ? 'Assembled, ordered straight from the team. The order form writes the email for you.' : 'No price yet: reserve one and we will tell you the price before the first batch is made.'}</p>
+          <p className={cat.lede}>{board.price ? 'Assembled, ordered straight from the team. The order form writes the email for you.' : 'No price yet: reserve one, and we will tell you the price before you pay anything.'}</p>
         </div>
         <a className={cat.btn} href={orderHref}>{board.price ? `Order ${board.short}` : `Reserve ${board.short}`} <Arrow /></a>
       </section>

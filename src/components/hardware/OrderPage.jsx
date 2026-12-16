@@ -178,7 +178,7 @@ export default function OrderPage({ pick }) {
               <p className={hw.sumTotal}><span>Subtotal</span><b>{money(subtotal)}</b></p>
             )}
             <p className={cat.fine}>
-              {reserved.length ? 'Reserved boards have no price yet; we will tell you before their batch is made. ' : ''}
+              {reserved.length ? 'Reserved boards have no price yet; we will tell you it before you pay anything. ' : ''}
               Shipping, and any tax, come in our reply.
             </p>
             <a className={`${cat.btn} ${hw.sendBtn}`} href={mailto} onClick={send} aria-describedby="ord-hint">

@@ -5,7 +5,8 @@
 //   Ion    ~/dev/CatalystIon, AUDIT.md (rev A, build a17, 2026-12-13). Not published, so no design-files link.
 //   Quark  ~/dev/CatalystQuark, tools/design_pod.py (parts and builds) and tools/art_quark.py (2026-12-14).
 //          Not published either.
-// No board has been powered yet. Ion and Quark have no price until the team sets one; the costs in the design
+// Stages from the team, 2026-12-15: Arc's first boards ordered, Ion in production, Quark in validation.
+// Ion and Quark have no price until the team sets one; the costs in the design
 // files are what one order of parts costs, not what we charge.
 //
 // Renders and 3D models: written from each board file by kicad-cli, with stand-in models for the parts
@@ -23,6 +24,7 @@ export const boards = [
     id: 'arc',
     name: 'Catalyst Arc',
     short: 'Arc',
+    mm: 94, // board width, for drawing the family to scale
     mark: 'Mk I',
     rev: 'Rev D',
     role: 'Sensor co-processor',
@@ -34,6 +36,14 @@ export const boards = [
     about: [
       'Arc sits beside Systemcore or a roboRIO and does the sensing. It runs from the robot’s power, carries its own gyro and accelerometer, reads eight digital sensors and an analog one, takes an optical-flow floor sensor and a USB camera, and reports to the robot controller over Ethernet, CAN FD or USB.',
       'Its sensor ports are in the roboRIO’s DIO order, so ordinary three-wire sensor cables fit, and a quadrature encoder takes two of them. Every port is built for the wiring mistakes that happen in a pit: 12 V on a signal pin, a shorted sensor or camera cable, a 5 V adapter on the console.',
+    ],
+    features: [
+      { t: 'Linux on the robot’s power', d: 'A Rockchip RK3506G2 running Linux, fed straight from a PDH or VRM output at 6.5–20 V.' },
+      { t: 'Its own gyro', d: 'An LSM6DS3TR-C gyro and accelerometer on the board, read without a cable run across the robot.' },
+      { t: 'Ports in roboRIO order', d: 'Eight digital ports in DIO order and one analog: switches, beam breaks, and up to four quadrature encoders on ordinary three-wire cables.' },
+      { t: 'Floor tracking', d: 'A header for a PMW3901 or PAA5100 optical-flow sensor, and a Qwiic port for more I2C sensors.' },
+      { t: 'Three ways to report', d: 'Ethernet with NetworkTables, CAN FD on the robot bus, or USB, to Systemcore or a roboRIO.' },
+      { t: 'Built for the pit', d: '12 V on a signal pin, a shorted sensor or camera cable, reversed power: each is protected against, and the sensor 5 V is current-limited.' },
     ],
     glance: [
       { k: 'Size', v: '94 × 58 mm' },
@@ -111,25 +121,34 @@ export const boards = [
     url: 'https://github.com/TomAs-1226/CatalystArc',
     model: { file: 'boards/arc.glb', mb: 2.1 },
     shots: [
-      { src: 'photos/catalyst/arc-angle.webp', w: 1200, h: 888, label: 'Angle', alt: 'Catalyst Arc Mk I, rendered at an angle: a black board with a green six-way screw terminal, a block of three-pin sensor headers, the processor, a USB-A and a USB-C port, two buttons and an Ethernet jack. The silkscreen reads Catalyst Arc Mk I, 5805, and "Caution: may become self-aware".' },
-      { src: 'photos/catalyst/arc-top.webp', w: 1200, h: 809, label: 'Top', alt: 'Catalyst Arc Mk I from above, showing its labelled power rails, sensor ports 1 to 8 and A, the Qwiic and camera connectors, the microSD slot, the Ethernet jack and the Catalyst bolt.' },
+      { src: 'photos/catalyst/arc-mk1-angle.webp', w: 1200, h: 888, label: 'Angle', alt: 'Catalyst Arc Mk I, rendered at an angle: a black board with a green six-way screw terminal, a block of three-pin sensor headers, the processor, a USB-A and a USB-C port, two buttons and an Ethernet jack. The silkscreen reads Catalyst Arc Mk I, 5805, and "Caution: may become self-aware".' },
+      { src: 'photos/catalyst/arc-mk1-top.webp', w: 1200, h: 809, label: 'Top', alt: 'Catalyst Arc Mk I from above, showing its labelled power rails, sensor ports 1 to 8 and A, the Qwiic and camera connectors, the microSD slot, the Ethernet jack and the Catalyst bolt.' },
     ],
   },
   {
     id: 'ion',
     name: 'Catalyst Ion',
     short: 'Ion',
+    mm: 100,
     mark: 'Mk I',
     rev: 'Rev A',
     role: 'Network + CAN co-processor',
-    stage: 'designed',
-    stageLabel: 'Designed, not built',
+    stage: 'production',
+    stageLabel: 'In production',
     price: null,
-    priceNote: 'Price set before the first batch',
+    priceNote: 'Price coming soon',
     line: 'The robot’s network, with a Linux computer in the middle of it.',
     about: [
       'Ion puts a five-port gigabit Ethernet switch, a CAN FD controller and a Linux computer on one board. Systemcore, the radio, Arc and a camera computer plug into one switch, and Ion’s own processor sits on the switch’s fast port, on the robot’s network and its CAN bus at once.',
       'It is built to work alongside Arc and is the bigger of the two: six layers, fine-pitch memory and a processor that needs heat sinks and a fan, which is why it gets its own case.',
+    ],
+    features: [
+      { t: 'Five-port gigabit switch', d: 'A Realtek RTL8367S switch on the board: Systemcore, the radio, Arc and a camera computer on one network.' },
+      { t: 'Linux in the middle', d: 'An Allwinner H616 with four cores and 512 MB, wired to the switch’s fast RGMII port.' },
+      { t: 'CAN FD', d: 'An MCP2518FD controller and TCAN3413 transceiver on the robot bus, with a terminator you can switch in.' },
+      { t: 'USB host ports', d: 'Two current-limited USB-A ports, and USB-C for bench power and flashing.' },
+      { t: 'Protected 12 V input', d: 'Reverse-polarity, surge and resettable-fuse protection on a 7–20 V screw terminal.' },
+      { t: 'Cooled', d: 'Heat sinks on the processor and the switch, and a 5 V fan header the software can switch.' },
     ],
     glance: [
       { k: 'Size', v: '100 × 90 mm' },
@@ -196,7 +215,7 @@ export const boards = [
       'Two settings can only be found on a real board: the memory drive strength, and a timing sweep on the switch-to-processor link, with 100 Mbit/s as the fallback.',
       'USB-C is for the bench only. On a robot, Ion runs from the 12 V terminal.',
     ],
-    status: 'Rev A is fully routed and its manufacturing files are written. The rule checks find no errors, every net matches the schematic, and five independent checks compared every part with its datasheet. Nothing has been ordered: we plan to build the first boards at the start of the 2027 season, once we know what the robot needs, and the design may change before then.',
+    status: 'Rev A is in production: the first boards are being made. Before it went out, the rule checks found no errors, every net matched the schematic, and five independent checks compared every part with its datasheet.',
     model: { file: 'boards/ion.glb', mb: 3.6 },
     shots: [
       { src: 'photos/catalyst/ion-angle.webp', w: 1200, h: 947, label: 'Angle', alt: 'Catalyst Ion Mk I, rendered at an angle: a black board with five Ethernet jacks along the back edge, two heat sinks over the processor and switch chips, two USB-A ports, a USB-C port, a microSD slot and a green six-way screw terminal.' },
@@ -207,17 +226,26 @@ export const boards = [
     id: 'quark',
     name: 'Catalyst Quark',
     short: 'Quark',
+    mm: 70,
     mark: 'Mk I',
     rev: 'Rev A',
     role: 'Optical odometry sensor',
-    stage: 'designed',
-    stageLabel: 'Designed, not built',
+    stage: 'validation',
+    stageLabel: 'In validation',
     price: null,
-    priceNote: 'Price set before the first batch',
+    priceNote: 'Price coming soon',
     line: 'A small board that watches the floor go by.',
     about: [
       'Quark looks down at the carpet. An optical-flow sensor tracks how far the robot has moved, a gyro tracks its heading, a colour sensor sees the floor, and four white lights keep the image bright. Its own microcontroller does the work and reports the result, so a robot gets odometry that does not slip with its wheels.',
       'It comes in two builds on the same board. Quark talks over USB. Quark Pro adds a 12 V input, CAN FD on the robot’s bus and a laser height sensor, so it can run without a computer next to it.',
+    ],
+    features: [
+      { t: 'Odometry that does not slip', d: 'A PixArt PMW3901 optical-flow sensor tracks the carpet itself, not the wheels.' },
+      { t: 'Its own heading', d: 'An LSM6DS3TR-C gyro and accelerometer beside the flow sensor.' },
+      { t: 'Sees the floor', d: 'A VEML3328 colour sensor, and four white LEDs the firmware switches to keep the image bright.' },
+      { t: 'Does the work itself', d: 'An STM32G0B1 microcontroller reads every sensor and reports the result.' },
+      { t: 'Two builds', d: 'Quark on USB, or Quark Pro with a 12 V input, CAN FD and a VL53L0X laser height sensor.' },
+      { t: 'Room to grow', d: 'A Qwiic socket for more I2C sensors, and four 10-32 holes on a 2 × 1 inch pattern.' },
     ],
     glance: [
       { k: 'Size', v: '70 × 44 mm' },
@@ -284,7 +312,7 @@ export const boards = [
       'Optical flow needs the lens clean and the board at its height: 8 to 15 cm above the floor.',
       'The base Quark needs a computer on USB. Quark Pro can sit on the CAN bus by itself.',
     ],
-    status: 'Rev A is designed and routed, with parts lists for both builds. Nothing has been ordered yet, and the design may change before the first batch.',
+    status: 'Rev A is designed and routed, with parts lists for both builds, and is in validation now. The design may still change before its first batch.',
     model: { file: 'boards/quark.glb', mb: 0.9, note: 'The 3D model shows Quark Pro, with every part fitted.' },
     shots: [
       { src: 'photos/catalyst/quark-angle.webp', w: 1200, h: 856, label: 'Floor side', alt: 'Catalyst Quark Mk I, the side that faces the floor: the microcontroller, the optical-flow sensor, four white lights, a USB-C port and the silkscreen "Let there be 110 lux".' },
@@ -295,6 +323,16 @@ export const boards = [
 
 export const boardById = (id) => boards.find((b) => b.id === id)
 
+/* What the whole family has in common, for the overview page. */
+export const familyFeatures = [
+  { t: 'Made for robot power', d: 'Arc, Ion and Quark Pro run from the robot’s 12 V, with reverse-polarity, surge and fuse protection on the input.' },
+  { t: 'Speaks the robot’s links', d: 'Ethernet, CAN FD and USB: the same links a robot controller already has.' },
+  { t: 'Systemcore and roboRIO', d: 'Built for Systemcore and WPILib 2027, and wired to work beside a roboRIO too.' },
+  { t: 'Built for Catalyst 2.0', d: 'Designed alongside the library, and usable from any robot code like any co-processor.' },
+  { t: 'Checked before copper', d: 'Rule checks, a net-by-net comparison with the schematic and simulation, before a board is made.' },
+  { t: 'From the team', d: 'Designed by Team 5805 and ordered straight from us.' },
+]
+
 /* One way to wire the family together, for the overview page. */
 export const wiring = [
   { from: 'Quark', link: 'USB or CAN FD', to: 'Arc', note: 'floor odometry' },
@@ -303,7 +341,7 @@ export const wiring = [
 ]
 
 export const orderSteps = [
-  { t: 'Pick your boards', d: 'Choose how many of each. Arc has a price; Ion and Quark can be reserved before theirs is set.' },
+  { t: 'Pick your boards', d: 'Choose how many of each. Arc has a price; Ion and Quark can be reserved before theirs is announced.' },
   { t: 'Send the order', d: 'The form writes an email with everything in it. Nothing is paid or stored on this site.' },
   { t: 'We reply', d: 'With where the batch stands, the total with shipping, and how to pay.' },
 ]
@@ -312,5 +350,5 @@ export const boardFaq = [
   ['Are these FRC legal?', 'Under the 2026 manual a team-built board like Arc counts as a custom circuit and an allowed co-processor, powered from a protected PDH or VRM output. The 2027 manual was not out when we wrote this: check it for your season.'],
   ['Do they need Catalyst?', 'No. They speak Ethernet, CAN and USB like any co-processor. Catalyst 2.0 is what we design them for.'],
   ['Can we build our own?', 'Arc is open hardware: the design files are on GitHub under CERN-OHL-P v2, and you may build, change and sell it. Ion and Quark will be published once they have been built and proven.'],
-  ['Have they been tested?', 'Not on a powered board yet. Every board is checked in software first, and each board’s page says exactly how far it has got. The status changes there as the boards are built.'],
+  ['Where are they up to?', 'Arc’s first boards are ordered, Ion is in production and Quark is in validation. Every board is checked in software before it is made, and each board’s page says exactly how far it has got.'],
 ]
