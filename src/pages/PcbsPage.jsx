@@ -27,7 +27,7 @@ export default function PcbsPage() {
           <p className={cat.lede}>{hardware.lede}</p>
           <div className={hw.heroCta}>
             <a className={cat.btn} href="#/pcbs/order">Order boards <Arrow /></a>
-            <a className={`${cat.btn} ${cat.quiet}`} href="#hw-features" onClick={toFeatures}>What they do</a>
+            <a className={`${cat.btn} ${cat.quiet}`} href="#hw-features" onClick={toFeatures}>Features</a>
           </div>
         </div>
 
@@ -55,9 +55,9 @@ export default function PcbsPage() {
 
       <section className={cat.block} aria-labelledby="hw-features">
         <div className={cat.blockHead}>
-          <p className={cat.kicker}><b>Features</b> · the whole family</p>
-          <h2 id="hw-features" className={cat.h2}>Made for the inside of a robot.</h2>
-          <p className={cat.lede}>Not development boards with a robot bolted on: each one is built around the power, the wiring and the links an FRC robot already has.</p>
+          <p className={cat.kicker}><b>Features</b></p>
+          <h2 id="hw-features" className={cat.h2}>Built for FRC robots.</h2>
+          <p className={cat.lede}>All three run on robot power and connect over Ethernet, CAN FD or USB.</p>
         </div>
         <Reveal>
           <ul className={hw.features}>
@@ -75,17 +75,17 @@ export default function PcbsPage() {
       <section className={cat.block} aria-labelledby="hw-family">
         <div className={cat.blockHead}>
           <p className={cat.kicker}><b>The boards</b> · Mk I</p>
-          <h2 id="hw-family" className={cat.h2}>Three boards, one robot.</h2>
-          <p className={cat.lede}>Each does one job well. Open a board for its 3D model, its features, the full specification and where it stands.</p>
+          <h2 id="hw-family" className={cat.h2}>Arc, Ion and Quark.</h2>
+          <p className={cat.lede}>Open a board for its 3D model, features, full specs and status.</p>
         </div>
         <Reveal><BoardLineup /></Reveal>
       </section>
 
       <section className={cat.block} aria-labelledby="hw-fit">
         <div className={cat.blockHead}>
-          <p className={cat.kicker}><b>How they fit</b> · one way to wire them</p>
-          <h2 id="hw-fit" className={cat.h2}>From the carpet to the controller.</h2>
-          <p className={cat.lede}>Quark watches the floor, Arc gathers every sensor, and Ion carries it all onto one network with the robot controller. Each also works on its own.</p>
+          <p className={cat.kicker}><b>How they connect</b></p>
+          <h2 id="hw-fit" className={cat.h2}>One way to wire them together.</h2>
+          <p className={cat.lede}>Quark sends floor odometry to Arc, Arc collects the sensors, and Ion puts everything on one network with the robot controller. Each board also works on its own.</p>
         </div>
         <Reveal>
           <ol className={hw.chain}>
@@ -111,14 +111,16 @@ export default function PcbsPage() {
       <section className={cat.block} aria-labelledby="hw-open">
         <div className={hw.split}>
           <div>
-            <p className={cat.kicker}><b>Built in the open</b></p>
-            <h2 id="hw-open" className={cat.h2}>Checked before it is copper.</h2>
+            <p className={cat.kicker}><b>Open source</b></p>
+            <h2 id="hw-open" className={cat.h2}>Build your own, or order from us.</h2>
           </div>
           <div className={hw.points}>
-            <p className={cat.note}><b>Designed in KiCad by Team 5805,</b> with scripts beside each board that generate its schematic, layout and manufacturing files, so every change can be traced.</p>
-            <p className={cat.note}><b>Checked in software first.</b> Rule checks, a net-by-net comparison with the schematic, and circuit simulation of the power path, the wiring mistakes a pit makes and, on Ion, the memory and network timing.</p>
-            <p className={cat.note}><b>Honest about what is not proven.</b> Each board’s page lists what only a real board can show. Arc’s first boards are ordered, Ion is in production and Quark is in validation.</p>
-            <p className={cat.note}><b>Open hardware.</b> Arc’s design files are on <a className={cat.inline} href={arc.url} target="_blank" rel="noreferrer noopener">GitHub</a> under CERN-OHL-P v2. Ion and Quark follow once they are built and proven.</p>
+            {hardware.open.map((o) => (
+              <p key={o.t} className={cat.note}><b>{o.t}</b> {o.d}</p>
+            ))}
+            <div className={cat.row}>
+              <a className={`${cat.btn} ${cat.quiet}`} href={arc.url} target="_blank" rel="noreferrer noopener">Arc on GitHub <Arrow /></a>
+            </div>
           </div>
         </div>
       </section>
@@ -126,8 +128,8 @@ export default function PcbsPage() {
       <section className={cat.block} aria-labelledby="hw-order">
         <div className={cat.blockHead}>
           <p className={cat.kicker}><b>Ordering</b> · from Team 5805</p>
-          <h2 id="hw-order" className={cat.h2}>Order straight from the team.</h2>
-          <p className={cat.lede}>Arc is {`$${arc.price}`} a board, assembled. Ion and Quark can be reserved now; their prices come later.</p>
+          <h2 id="hw-order" className={cat.h2}>How ordering works.</h2>
+          <p className={cat.lede}>Arc is {`$${arc.price}`} a board, assembled. Ion and Quark can be reserved now; prices come later.</p>
         </div>
         <ol className={hw.steps}>
           {orderSteps.map((s, i) => (
@@ -147,8 +149,8 @@ export default function PcbsPage() {
 
       <section className={cat.block} aria-labelledby="hw-faq">
         <div className={cat.blockHead}>
-          <p className={cat.kicker}><b>Questions</b></p>
-          <h2 id="hw-faq" className={cat.h2}>Before you ask.</h2>
+          <p className={cat.kicker}><b>FAQ</b></p>
+          <h2 id="hw-faq" className={cat.h2}>Questions.</h2>
         </div>
         <div className={hw.faq}>
           {boardFaq.map(([q, a]) => (

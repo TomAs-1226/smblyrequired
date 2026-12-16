@@ -790,30 +790,6 @@
   margin: 0 0 14px;
   font-size: 1rem;
 }
-.limits {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.limits li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-.limits li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 8px;
-  height: 1px;
-  background: var(--cat-signal);
-}
-
 .orderBand {
   display: flex;
   flex-wrap: wrap;

@@ -205,6 +205,6 @@ export const catalystTools = {
    team's (December 2026); Ion has none until the team sets one. Ordering: by email to the team. */
 // The Catalyst page's hardware section. The boards themselves are in src/data/boards.js.
 export const catalystBoards = {
-  title: 'Catalyst, in copper.',
-  lede: 'The library runs the robot. The boards give it more to work with: a sensor hub, a network and CAN co-processor and an optical odometry sensor, designed by our team for robots running Catalyst 2.0. You can order them from us.',
+  title: 'Catalyst hardware.',
+  lede: 'Three open-source boards designed by our team for robots running Catalyst 2.0: Arc, a sensor co-processor; Ion, a network switch and CAN co-processor; and Quark, an optical odometry sensor. Build them yourself or order them from us.',
 }

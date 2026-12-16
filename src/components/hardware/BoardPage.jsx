@@ -77,13 +77,13 @@ export default function BoardPage({ id }) {
                   model={board.model}
                   rest={0.62}
                   az={0.55}
-                  label={`${board.name} in 3D, from its KiCad board file. Drag to turn it.`}
+                  label={`${board.name} in 3D, from its KiCad board file. Drag to rotate.`}
                   onFail={() => setFailed(true)}
                 />
               )}
             </div>
             <figcaption className={hw.viewerBar}>
-              <span>{failed ? 'Rendered from the board file' : 'Drag to turn it'}</span>
+              <span>{failed ? 'Rendered from the board file' : 'Drag to rotate'}</span>
               <span>{board.model.note || `3D, from the board file · ${board.model.mb.toFixed(1)} MB`}</span>
             </figcaption>
           </div>
@@ -131,8 +131,8 @@ export default function BoardPage({ id }) {
 
       <section className={cat.block} aria-labelledby="hw-feat">
         <div className={cat.blockHead}>
-          <p className={cat.kicker}><b>Features</b> · {board.name}</p>
-          <h2 id="hw-feat" className={cat.h2}>What it does.</h2>
+          <p className={cat.kicker}><b>{board.name}</b></p>
+          <h2 id="hw-feat" className={cat.h2}>Features.</h2>
         </div>
         <Reveal>
           <ul className={hw.features}>
@@ -150,9 +150,9 @@ export default function BoardPage({ id }) {
       {board.builds && (
         <section className={cat.block} aria-labelledby="hw-builds">
           <div className={cat.blockHead}>
-            <p className={cat.kicker}><b>Two builds</b> · one board</p>
-            <h2 id="hw-builds" className={cat.h2}>Pick the build.</h2>
-            <p className={cat.lede}>Both are the same board; the base build simply leaves the Pro’s parts off.</p>
+            <p className={cat.kicker}><b>Versions</b></p>
+            <h2 id="hw-builds" className={cat.h2}>Two versions.</h2>
+            <p className={cat.lede}>Same board. The base version leaves the Pro parts off.</p>
           </div>
           <ul className={hw.builds}>
             {board.builds.map((b) => (
@@ -170,9 +170,9 @@ export default function BoardPage({ id }) {
       <section className={cat.block} aria-labelledby="hw-renders">
         <div className={hw.split}>
           <div>
-            <p className={cat.kicker}><b>The board</b></p>
-            <h2 id="hw-renders" className={cat.h2}>Every part, in place.</h2>
-            <p className={cat.lede}>Rendered by KiCad from the board file itself. A few connectors and sensors have no model in KiCad’s library, so the renders use the nearest one it has.</p>
+            <p className={cat.kicker}><b>Renders</b></p>
+            <h2 id="hw-renders" className={cat.h2}>The board.</h2>
+            <p className={cat.lede}>Rendered in KiCad from the board file. Parts without a model in KiCad’s library use the closest one it has.</p>
           </div>
           <Renders board={board} />
         </div>
@@ -180,8 +180,8 @@ export default function BoardPage({ id }) {
 
       <section className={cat.block} aria-labelledby="hw-specs">
         <div className={cat.blockHead}>
-          <p className={cat.kicker}><b>Specification</b> · {board.mark}, {board.rev}</p>
-          <h2 id="hw-specs" className={cat.h2}>What is on it.</h2>
+          <p className={cat.kicker}><b>{board.name}</b> · {board.mark}, {board.rev}</p>
+          <h2 id="hw-specs" className={cat.h2}>Specifications.</h2>
         </div>
         <div className={hw.specGrid}>
           {board.specs.map((g) => (
@@ -205,8 +205,8 @@ export default function BoardPage({ id }) {
       <section className={cat.block} aria-labelledby="hw-ports">
         <div className={hw.split}>
           <div>
-            <p className={cat.kicker}><b>Connectors</b></p>
-            <h2 id="hw-ports" className={cat.h2}>What plugs in.</h2>
+            <p className={cat.kicker}><b>I/O</b></p>
+            <h2 id="hw-ports" className={cat.h2}>Connectors.</h2>
           </div>
           <table className={hw.ports}>
             <tbody>
@@ -225,18 +225,24 @@ export default function BoardPage({ id }) {
         <div className={hw.statusGrid}>
           <div className={`${cat.card} ${hw.statusCard}`}>
             <div className={`${cat.cardCore} ${hw.statusCore}`}>
-              <p className={cat.kicker}><b>Where it stands</b></p>
+              <p className={cat.kicker}><b>Status</b></p>
               <h2 id="hw-status" className={hw.statusHead}><StagePill board={board} /></h2>
               <p className={cat.note}>{board.status}</p>
             </div>
           </div>
           <div className={`${cat.card} ${hw.statusCard}`}>
             <div className={`${cat.cardCore} ${hw.statusCore}`}>
-              <p className={cat.kicker}><b>Honest limits</b></p>
-              <ul className={hw.limits}>
-                {board.limits.map((l) => <li key={l.slice(0, 24)}>{l}</li>)}
-              </ul>
-              {board.licence && <p className={cat.fine}>{board.licence}</p>}
+              <p className={cat.kicker}><b>Open source</b></p>
+              <p className={cat.note}>
+                {board.short} is open source, so anyone can have it made. We order boards in batches to bring the
+                price down, so if your team doesn’t have the money or the tools to get boards made, you can buy one
+                from us for less than ordering one yourself.
+              </p>
+              {board.url ? (
+                <p className={cat.fine}>{board.licence} · <a className={cat.inline} href={board.url} target="_blank" rel="noreferrer noopener">Design files on GitHub</a></p>
+              ) : (
+                <p className={cat.fine}>Design files coming soon.</p>
+              )}
             </div>
           </div>
         </div>
@@ -244,15 +250,15 @@ export default function BoardPage({ id }) {
 
       <section className={`${cat.block} ${hw.orderBand}`} aria-labelledby="hw-get">
         <div className={hw.orderBandCopy}>
-          <p className={cat.kicker}><b>Get one</b></p>
+          <p className={cat.kicker}><b>Order</b></p>
           <h2 id="hw-get" className={cat.h2}>{board.price ? `${board.short}, ${money(board.price)} a board.` : `Reserve ${board.short}.`}</h2>
-          <p className={cat.lede}>{board.price ? 'Assembled, ordered straight from the team. The order form writes the email for you.' : 'No price yet: reserve one, and we will tell you the price before you pay anything.'}</p>
+          <p className={cat.lede}>{board.price ? 'Assembled and ready to use. The order form writes the email for you.' : 'No price yet. Reserve one and we’ll tell you the price before you pay anything.'}</p>
         </div>
         <a className={cat.btn} href={orderHref}>{board.price ? `Order ${board.short}` : `Reserve ${board.short}`} <Arrow /></a>
       </section>
 
       <nav className={hw.more} aria-label="Other boards">
-        <p className={cat.kicker}><b>The rest of the family</b></p>
+        <p className={cat.kicker}><b>Other boards</b></p>
         <ul>
           {others.map((b) => (
             <li key={b.id}>

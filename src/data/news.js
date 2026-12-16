@@ -6,7 +6,7 @@ export const news = [
     date: '2026-12',
     title: 'Catalyst hardware gets its own pages',
     blurb:
-      'Arc, Ion and the new Catalyst Quark, an optical odometry sensor, each have a page under PCBs with a 3D model, full specs and ordering.',
+      'Arc, Ion and the new Catalyst Quark, an optical odometry sensor, each have a page under PCBs with a 3D model, specs and ordering. All three are open source.',
     tag: 'Engineering',
   },
   {

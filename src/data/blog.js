@@ -13,13 +13,13 @@ export const posts = [
       caption: 'Catalyst Quark Mk I, the newest of the three boards, as rendered from its design files',
     },
     excerpt:
-      'Our boards have a home of their own on the site: Arc, Ion and a third, Quark, an optical odometry sensor. Each has a page with a 3D model you can turn, its full specification and where it stands, and you can order them from us.',
+      'Arc, Ion and our new board, Quark, now have their own section of the site with 3D models, full specs and ordering. All three are open source.',
     body: [
-      'Catalyst Arc was the first board. It is not the only one, and the boards now have a section of the site to themselves, under PCBs in the menu. Each board has its own page with a 3D model you can drag to turn, made from the same KiCad file as the board, alongside its full specification, its connectors, what is still unproven and how to order one.',
-      'The third board is Catalyst Quark, a 70 by 44 millimetre optical odometry sensor. It looks down at the carpet: a PixArt PMW3901 optical-flow sensor tracks how far the robot has moved, a gyro tracks its heading, a colour sensor sees the floor and four white lights keep the image bright, while an STM32 microcontroller does the work and reports the result. It mounts 8 to 15 centimetres above the floor on four 10-32 screws.',
-      'Quark comes in two builds on one board. The base build talks over USB. Quark Pro adds a 12 volt input, CAN FD on the robot’s bus and a laser height sensor, so it can sit on the robot without a computer next to it.',
-      'Together the three cover a robot from the carpet to the controller: Quark watches the floor, Arc gathers every sensor, and Ion carries it all onto one network and one CAN bus with Systemcore. Each also works on its own.',
-      'Arc’s first boards are on order. Ion is in production, and Quark is in validation. Arc is $150 a board; Ion and Quark can be reserved now, and their prices come later. The order page writes the email for you, and nothing is paid on the site.',
+      'Our boards now have their own section of the site, under PCBs in the menu. Each board has a page with a 3D model you can rotate, its features, full specs, connectors and status, and you can order them from us.',
+      'The new board is Catalyst Quark, a 70 × 44 mm optical odometry sensor. It uses a PixArt PMW3901 optical-flow sensor to track how far the robot moves over the floor, so wheel slip doesn’t affect it. It also has a gyro, a floor colour sensor and four white LEDs, and an STM32 microcontroller that reads the sensors and reports the results. It mounts 8 to 15 cm above the floor on four 10-32 screws.',
+      'Quark comes in two versions. The base version connects over USB. Quark Pro adds a 12 V input, CAN FD and a laser height sensor, so it can connect straight to the robot’s CAN bus.',
+      'The three boards work together: Quark sends floor odometry to Arc, Arc collects the sensors, and Ion puts everything on one network and CAN bus with Systemcore. Each one also works on its own.',
+      'All three are open source, and anyone can have them made. We order in batches to bring the price down, so teams that don’t have the money or the tools to get boards made can buy them from us for less. Arc is $150 assembled. Arc’s first boards have been ordered, Ion is in production and Quark is in validation; Ion and Quark can be reserved now, and their prices come later.',
     ],
   },
   {

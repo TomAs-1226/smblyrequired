@@ -88,7 +88,8 @@ export default function OrderPage({ pick }) {
       <header className={hw.orderHead}>
         <p className={cat.kicker}><b>Catalyst hardware</b> · order</p>
         <h1 className={hw.h1}>Order Catalyst boards.</h1>
-        <p className={cat.lede}>Choose your boards and tell us where they go. The page writes the order as an email to the team; we reply with where the batch stands, the total with shipping, and how to pay. Nothing is paid or stored on this site.</p>
+        <p className={cat.lede}>Choose your boards and fill in your details. The form opens an email to the team with your order, and we reply with availability, the total with shipping, and how to pay. Nothing is charged on this site.</p>
+        <p className={cat.note}>All three boards are open source, so you can also have them made yourself. We sell them for teams that don’t have the money or the tools to do that, for less than ordering one yourself.</p>
         <ol className={hw.miniSteps}>
           {orderSteps.map((s, i) => <li key={s.t}><span>{i + 1}</span>{s.t}</li>)}
         </ol>
